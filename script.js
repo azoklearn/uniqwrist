@@ -99,14 +99,15 @@ function updateScrollFill(){
   pinEl.classList.toggle("is-filled", progress > 0.9);
 }
 
-/* ───────── hero parallax ───────── */
+/* ───────── hero parallax (desktop only) ───────── */
 const heroInner = document.querySelector(".hero__inner");
 const heroSection = document.querySelector(".hero");
+const isTouch = matchMedia("(hover:none), (max-width: 760px)").matches;
 function parallax(){
-  if (!heroInner || !heroSection) return;
+  if (isTouch || !heroInner || !heroSection) return;
   const y = window.scrollY;
   const max = heroSection.offsetHeight;
-  if (y > max) return;                    // skip when out of view
+  if (y > max) return;
   const t = y * 0.35;
   const o = Math.max(0, 1 - y / (max * 0.85));
   heroInner.style.transform = `translate3d(0, ${t}px, 0)`;
